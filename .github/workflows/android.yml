@@ -82,7 +82,7 @@ jobs:
           grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" "$RUNNER_TEMP/apksigner.txt"
           # Output wording differs between apksigner versions ("Signer #1" vs "V2 Signer").
           grep -qE "certificate DN: CN=Ingo Wolf, O=Longshot, C=AU" "$RUNNER_TEMP/apksigner.txt"
-          grep -qE "certificate SHA-256 digest: f3740080606514669e4b33cb90d2604a36e304da5e7168ac3da63e5fab9a846a" "$RUNNER_TEMP/apksigner.txt"
+          grep -qE "certificate SHA-256 digest: 44eb9dc379fbd37db21212b03255c4c8a52c88fc5d45ca8a1fef22c2775b4324" "$RUNNER_TEMP/apksigner.txt"
           mkdir -p dist
           cp "$APK" "dist/longshot-${VERSION_NAME}.apk"
           rm -f "$ANDROID_KEYSTORE_PATH"
