@@ -1,0 +1,50 @@
+name: Pebble
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pebble-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+defaults:
+  run:
+    working-directory: pebble
+
+jobs:
+  build:
+    name: Watch app (.pbw)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Pebble SDK (Core Devices pebble-tool)
+        run: |
+          uv tool install pebble-tool
+          pebble sdk install latest
+          pebble --version
+      - name: Build
+        run: |
+          pebble build
+          cp build/*.pbw longshot.pbw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: longshot-pbw
+          path: pebble/longshot.pbw
+          if-no-files-found: error
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Longshot $GITHUB_REF_NAME" --generate-notes || true
+          gh release upload "$GITHUB_REF_NAME" longshot.pbw --clobber

@@ -1,0 +1,9 @@
+# Signing material must never be committed.
+*.jks
+*.keystore
+*.p12
+
+# Local / build output
+.DS_Store
+local.properties
+.env

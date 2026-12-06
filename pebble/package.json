@@ -1,0 +1,61 @@
+{
+  "name": "longshot",
+  "author": "Longshot",
+  "version": "1.0.0",
+  "keywords": ["camera", "remote"],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Longshot",
+    "uuid": "1192de13-2a74-4b32-b8de-08fe02557416",
+    "sdkVersion": "3",
+    "enableMultiJS": false,
+    "targetPlatforms": ["aplite", "basalt", "chalk", "diorite", "emery", "flint", "gabbro"],
+    "watchapp": {
+      "watchface": false
+    },
+    "capabilities": [],
+    "companionApp": {
+      "android": {
+        "url": "https://github.com/ingoau/longshot",
+        "apps": [
+          { "package": "au.ingo.longshot" },
+          { "package": "au.ingo.longshot.debug" }
+        ]
+      }
+    },
+    "messageKeys": {
+      "Cmd": 1,
+      "Arg": 2,
+      "Text": 3,
+      "Data": 4,
+      "Offset": 5,
+      "Total": 6,
+      "Width": 7,
+      "Height": 8,
+      "Format": 9,
+      "FrameId": 10,
+      "Flags": 11,
+      "Buttons": 12,
+      "Menu": 13,
+      "Names": 14,
+      "Profiles": 15,
+      "Contrast": 16,
+      "Review": 17,
+      "Inbox": 18,
+      "Status": 19,
+      "Round": 20,
+      "Color": 21
+    },
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        }
+      ]
+    }
+  }
+}
